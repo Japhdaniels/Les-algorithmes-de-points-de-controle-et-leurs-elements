@@ -1,0 +1,27 @@
+ALGORITHM decomposition_phrases
+VAR
+    i: INTEGER := 1
+    N_caracteres: INTEGER :=0
+    N_mots: INTEGER :=0
+    N_voyelles: INTEGER :=0
+    Phrase: STRING
+    c: CHAR := Phrase[i]
+BEGIN
+
+    writeln("Entrez une phrase se terminant par un point : ")
+    read(Phrase)
+    WHILE (c <> ".") DO
+        N_caracteres := N_caracteres + 1
+            
+        IF (c = " ") THEN
+            N_mots := N_mots + 1
+        ELSE_IF (c = "a" OR c = "e" OR c = "i" OR c = "o" OR c = "u" OR c = "y") THEN
+            N_voyelles := N_voyelles + 1
+        END_IF    
+    END_WHILE
+
+    writeln("Le nombre de caractères est : ", N_caracteres)
+    writeln("Le nombre de mots est : ", N_mots + 1)
+    writeln("Le nombre de voyelles est : ", N_voyelles)
+
+END
